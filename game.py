@@ -18,7 +18,7 @@ class Game:
 
         self.cactus_options = [20, 430, 30, 450, 25, 420]  # Параметры кактусов относительно экрана (ноль вверху экрана)
         self.img_counter = 0
-        self.health = 2
+        self.health = 5
         self.make_jump = False
         self.jump_counter = 30
         self.scores = 0
@@ -26,6 +26,7 @@ class Game:
         self.max_scores = 0
         self.max_above = 0
         self.cooldown = 0
+        self.birds_killed = 0
         self.game_state = GameState()
         self.save_data = Save()
 
@@ -82,8 +83,9 @@ class Game:
             self.make_jump = False
             self.jump_counter = 30
             p.usr_y = p.display_height - p.usr_height - 100
-            self.health = 2
+            self.health = 5
             self.cooldown = 0
+            self.birds_killed = 0
 
     def choose_hero(self):
         hero1 = Button(300, 70)
@@ -170,6 +172,7 @@ class Game:
 
             display.blit(imgs.land, (0, 0))  # Заполнили землю
             print_text('Score: ' + str(self.scores), 600, 10)
+            print_text('Birds killed: '+ str(self.birds_killed), x=400, y=40)
 
             self.draw_array(cactus_arr)  # Рисуем кактусы
             self.move_objects(stone, cloud)
@@ -234,11 +237,11 @@ class Game:
             if self.jump_counter == 30:
                 pygame.mixer.Sound.play(jump_sound)  # Включит звук
 
-            p.usr_y -= self.jump_counter / 2.5
+            p.usr_y -= self.jump_counter / 3.0
             self.jump_counter -= 1
         else:
             if p.usr_y < 400:
-                p.usr_y = min(400, p.usr_y - self.jump_counter / 2.5)
+                p.usr_y = min(400, p.usr_y - self.jump_counter / 3.0)
                 self.jump_counter -= 1
             else:
                 self.jump_num = 0
@@ -479,7 +482,7 @@ class Game:
     def hearts_plus(self, heart):
 
         if heart.x <= -heart.width:
-            radius = p.display_width + random.randrange(500, 10000)
+            radius = p.display_width + random.randrange(500, 1000)
             heart.return_self(radius, heart.y, heart.width, heart.image)
 
         if p.usr_x <= heart.x <= p.usr_x + p.usr_height:
@@ -503,8 +506,9 @@ class Game:
             else:
                 bird.shoot()
 
-    @staticmethod
-    def check_birds_dmg(bullets, birds):
+
+    def check_birds_dmg(self, bullets, birds):
         for bird in birds:
             for bullet in bullets:
-                bird.kill_bird(bullet)
+                if bird.kill_bird(bullet):
+                  self.birds_killed += 1

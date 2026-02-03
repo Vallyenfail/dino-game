@@ -11,7 +11,7 @@ class Bird:
         self.ay = away_y
         self.width = 48
         self.height = 48
-        self.speed = 3
+        self.speed = 9
         self.dest_y = self.speed * random.randrange(20, 70)
         self.img_cnt = 0
         self.cd_hide = 0
@@ -58,6 +58,8 @@ class Bird:
         if self.x <= bullet.x <= self.x + self.width:
             if self.y <= bullet.y <= self.y + self.height:
                 self.go_away = True
+                return True
+        return False
 
     def shoot(self):
         if not self.cd_shoot:
