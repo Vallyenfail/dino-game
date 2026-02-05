@@ -18,7 +18,7 @@ class Game:
 
         self.cactus_options = [20, 430, 30, 450, 25, 420]  # Параметры кактусов относительно экрана (ноль вверху экрана)
         self.img_counter = 0
-        self.health = 2
+        self.health = 1
         self.make_jump = False
         self.jump_counter = 30
         self.scores = 0
@@ -82,7 +82,7 @@ class Game:
             self.make_jump = False
             self.jump_counter = 30
             p.usr_y = p.display_height - p.usr_height - 100
-            self.health = 2
+            self.health = 1
             self.cooldown = 0
 
     def choose_hero(self):

@@ -7,8 +7,8 @@ class Button:
     def __init__(self, width, height,):
         self.width = width
         self.height = height
-        self.inactive_color = (13, 162, 58)
-        self.active_color = (23, 204, 58)
+        self.inactive_color = (255, 0, 255)
+        self.active_color = (0, 174, 255)
         self.draw_effects = False
         self.rect_h = 10
         self.rect_w = width
