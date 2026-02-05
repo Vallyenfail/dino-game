@@ -27,6 +27,7 @@ class Game:
         self.max_above = 0
         self.cooldown = 0
         self.birds_killed = 0
+        self.level = 1
         self.game_state = GameState()
         self.save_data = Save()
 
@@ -34,7 +35,7 @@ class Game:
         # состояния игры
         while True:
             if self.game_state.check(State.MENU):
-                # self.max_scores = self.save_data.get('max')
+               # self.max_scores = self.save_data.get('max')
                 self.show_menu()
             elif self.game_state.check(State.START):
                 self.choose_theme()
@@ -86,6 +87,7 @@ class Game:
             self.health = 5
             self.cooldown = 0
             self.birds_killed = 0
+            self.level = 1
 
     def choose_hero(self):
         hero1 = Button(300, 70)
@@ -173,6 +175,7 @@ class Game:
             display.blit(imgs.land, (0, 0))  # Заполнили землю
             print_text('Score: ' + str(self.scores), 600, 10)
             print_text('Birds killed: '+ str(self.birds_killed), x=400, y=40)
+            print_text('Level: ' + str(self.level), 20, 10, font_size=30)
 
             self.draw_array(cactus_arr)  # Рисуем кактусы
             self.move_objects(stone, cloud)
@@ -181,7 +184,8 @@ class Game:
             self.draw_dino()
 
             if keys[pygame.K_ESCAPE]:
-                self.pause()
+                if not self.pause_menu():  # ИЗМЕНЕНО: было self.pause()
+                    return False
 
             if not self.cooldown:
                 if keys[pygame.K_x]:
@@ -226,6 +230,14 @@ class Game:
 
             self.draw_birds(all_birds)
             self.check_birds_dmg(all_mouse_bullets, all_birds)
+            for bird in all_birds:
+                for bullet in bird.all_bullets:
+                    # Проверяем столкновение пули с игроком
+                    if p.usr_x <= bullet.x <= p.usr_x + p.usr_width:
+                        if p.usr_y <= bullet.y <= p.usr_y + p.usr_height:
+                            bird.all_bullets.remove(bullet)
+                            if not self.check_health():
+                                game = False
 
             pygame.display.update()  # Чтобы обновлялся дисплей
             clock.tick(80)  # 60 кадров в секунду
@@ -336,11 +348,12 @@ class Game:
         display.blit(dino_img[self.img_counter // 5], (p.usr_x, p.usr_y))
         self.img_counter += 1
 
-    @staticmethod
-    def pause():
+    def pause_menu(self):
         paused = True
-
         pygame.mixer.music.pause()
+
+        continue_button = Button(222, 70)
+        save_quit_button = Button(250, 70)
 
         while paused:
             for event in pygame.event.get():
@@ -348,17 +361,22 @@ class Game:
                     pygame.quit()
                     quit()
 
-            print_text('Paused, press enter to continue', 160, 300)
+            display.fill([0, 0, 0])
+            print_text('PAUSE', 350, 180, font_size=60)
 
-            keys = pygame.key.get_pressed()
-            if keys[pygame.K_RETURN]:  # Присвоение кнопке паузы
+            if continue_button.draw(290, 270, 'Continue', font_size=50):
                 paused = False
+
+            if save_quit_button.draw(250, 360, 'Save & Quit', font_size=50):
+                self.save_data.save_game_state(self.health, self.scores, getattr(self, 'level', 1))
+                self.game_state.change(State.MENU)
+                return False
 
             pygame.display.update()
             clock.tick(15)
 
         pygame.mixer.music.unpause()
-
+        return True
     def check_collision(self, barriers):  # Логика блять, разбираться
         for barrier in barriers:
             if barrier.y == 450:  # Little cactus
@@ -424,6 +442,9 @@ class Game:
     def count_score(self, barriers):
         above_cactus = 0
 
+
+
+
         if -20 <= self.jump_counter < 25:
             for barrier in barriers:
                 if p.usr_y + p.usr_height - 5 <= barrier.y:
@@ -437,6 +458,11 @@ class Game:
             if self.jump_counter == -30:
                 self.scores += self.max_above
                 self.max_above = 0
+        if self.scores % 50 == 0:
+             print("new level and score is " + str(self.scores))
+        #     self.level += 1
+        #     for barrier in barriers:
+        #         barrier.speed += 6
 
     def game_over(self):
         if self.scores > self.max_scores:
@@ -512,3 +538,4 @@ class Game:
             for bullet in bullets:
                 if bird.kill_bird(bullet):
                   self.birds_killed += 1
+                  self.scores += 5

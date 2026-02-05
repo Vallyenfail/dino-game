@@ -16,6 +16,7 @@ class Save:
         # self.file['Info'] = self.info  под ключом инфо записали инфо
         self.file['usr_y'] = p.usr_y
 
+
     def add(self, name, value):
         self.file[name] = value
 
