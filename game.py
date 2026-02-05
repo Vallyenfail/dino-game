@@ -13,12 +13,12 @@ class Game:
         pygame.display.set_caption('Run Dino! Run')  # Смена имени игры
         pygame.display.set_icon(icon)   # Смена иконки
 
-        pygame.mixer.music.load('Music/Opening.mp3')
+        pygame.mixer.music.load('Music/Halfbrick_-_Jetpack_Joyride_Main_Theme.mp3')
         pygame.mixer.music.set_volume(0.3)
 
         self.cactus_options = [20, 430, 30, 450, 25, 420]  # Параметры кактусов относительно экрана (ноль вверху экрана)
         self.img_counter = 0
-        self.health = 2
+        self.health = 5
         self.make_jump = False
         self.jump_counter = 30
         self.scores = 0
@@ -82,7 +82,7 @@ class Game:
             self.make_jump = False
             self.jump_counter = 30
             p.usr_y = p.display_height - p.usr_height - 100
-            self.health = 2
+            self.health = 5
             self.cooldown = 0
 
     def choose_hero(self):
@@ -246,21 +246,27 @@ class Game:
                 self.make_jump = False
 
     def create_cactus_arr(self, array):  # Массив с кактусами
-        choice = random.randrange(0, 3)
+        choice = random.randrange(0, 4)
         img = cactus_img[choice]
-        width = self.cactus_options[choice * 2]
+        width = self.cactus_options[choice]
         height = self.cactus_options[choice * 2 + 1]
         array.append(Object(display_width + 20, height, width, img, 4))
 
-        choice = random.randrange(0, 3)
+        choice = random.randrange(0, 4)
         img = cactus_img[choice]
-        width = self.cactus_options[choice * 2]
+        width = self.cactus_options[choice]
         height = self.cactus_options[choice * 2 + 1]
         array.append(Object(display_width + 300, height, width, img, 4))
 
-        choice = random.randrange(0, 3)
+        choice = random.randrange(0, 4)
         img = cactus_img[choice]
-        width = self.cactus_options[choice * 2]
+        width = self.cactus_options[choice]
+        height = self.cactus_options[choice * 2 + 1]
+        array.append(Object(display_width + 600, height, width, img, 4))
+
+        choice = random.randrange(0, 4)
+        img = cactus_img[choice]
+        width = self.cactus_options[choice]
         height = self.cactus_options[choice * 2 + 1]
         array.append(Object(display_width + 600, height, width, img, 4))
 

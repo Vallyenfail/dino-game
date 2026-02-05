@@ -5,15 +5,15 @@ pygame.init()
 land = pygame.image.load(r'Effects and background/Land2.jpg')# Загрузили землю
 
 cactus_img = [pygame.image.load('Objects/Cactus1.jpg'), pygame.image.load('Objects/Cactus2.jpg'),
-              pygame.image.load('Objects/Cactus3.jpg')]
+              pygame.image.load('Objects/Cactus3.jpg'), pygame.image.load('Objects/Cactus-4.png')]
 
 stone_img = [pygame.image.load('Objects/Rock1.jpg'), pygame.image.load('Objects/Rock2.jpg')]
 
 cloud_img = [pygame.image.load('Objects/Cloud1.jpg'), pygame.image.load('Objects/Cloud2.jpg')]
 
-dino_img = [pygame.image.load('Dino/Dino1.jpg'), pygame.image.load('Dino/Dino3.jpg'),
-            pygame.image.load('Dino/Dino2.jpg'), pygame.image.load('Dino/Dino_jump.jpg'),
-            pygame.image.load('Dino/Dino_jump2.jpg')]
+dino_img = [pygame.image.load('Dino/dino.png'), pygame.image.load('Dino/dino.png'),
+            pygame.image.load('Dino/dino walk 1.png'), pygame.image.load('Dino/dino walk 2.png'),
+            pygame.image.load('Dino/dino.png')]
 
 bird_img = [pygame.image.load('Bird/Bird1.png'), pygame.image.load('Bird/Bird2.png'),
             pygame.image.load('Bird/Bird3.png'), pygame.image.load('Bird/Bird4.png'),
