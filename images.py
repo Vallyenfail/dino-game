@@ -5,7 +5,7 @@ pygame.init()
 land = pygame.image.load(r'Effects and background/Land2.jpg')# Загрузили землю
 
 cactus_img = [pygame.image.load('Objects/Cactus1.jpg'), pygame.image.load('Objects/Cactus2.jpg'),
-              pygame.image.load('Objects/Cactus3.jpg')]
+              pygame.image.load('Objects/Cactus3.jpg'), pygame.image.load('Objects/Cactus4.jpg')]
 
 stone_img = [pygame.image.load('Objects/Rock1.jpg'), pygame.image.load('Objects/Rock2.jpg')]
 

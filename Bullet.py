@@ -6,7 +6,7 @@ class Bullet:
     def __init__(self, x, y):
         self.x = x
         self.y = y
-        self.speed_x = 8
+        self.speed_x = 12
         self.speed_y = 0
         self.dest_x = 0
         self.dest_y = 0

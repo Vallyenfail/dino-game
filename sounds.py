@@ -2,7 +2,7 @@ import pygame
 
 pygame.init()
 
-jump_sound = pygame.mixer.Sound('Music/Jump.mp3')
+jump_sound = pygame.mixer.Sound('Music/woop.wav')
 fall_sound = pygame.mixer.Sound('Music/Explosion.mp3')
 crash_sound = pygame.mixer.Sound('Music/Ouch.wav')
 heart_plus_sound = pygame.mixer.Sound('Music/Pickup.wav')

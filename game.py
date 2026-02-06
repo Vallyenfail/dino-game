@@ -13,12 +13,12 @@ class Game:
         pygame.display.set_caption('Run Dino! Run')  # Смена имени игры
         pygame.display.set_icon(icon)   # Смена иконки
 
-        pygame.mixer.music.load('Music/Opening.mp3')
+        pygame.mixer.music.load('Music/pianino.wav')
         pygame.mixer.music.set_volume(0.3)
 
-        self.cactus_options = [20, 430, 30, 450, 25, 420]  # Параметры кактусов относительно экрана (ноль вверху экрана)
+        self.cactus_options = [20, 430, 30, 450, 25, 420, 35, 440]  # Параметры кактусов относительно экрана (ноль вверху экрана)
         self.img_counter = 0
-        self.health = 2
+        self.health = 4
         self.make_jump = False
         self.jump_counter = 30
         self.scores = 0
@@ -82,7 +82,7 @@ class Game:
             self.make_jump = False
             self.jump_counter = 30
             p.usr_y = p.display_height - p.usr_height - 100
-            self.health = 2
+            self.health = 4
             self.cooldown = 0
 
     def choose_hero(self):
@@ -234,7 +234,7 @@ class Game:
             if self.jump_counter == 30:
                 pygame.mixer.Sound.play(jump_sound)  # Включит звук
 
-            p.usr_y -= self.jump_counter / 2.5
+            p.usr_y -= self.jump_counter / 4
             self.jump_counter -= 1
         else:
             if p.usr_y < 400:
@@ -246,23 +246,29 @@ class Game:
                 self.make_jump = False
 
     def create_cactus_arr(self, array):  # Массив с кактусами
-        choice = random.randrange(0, 3)
+        choice = random.randrange(0, 4)
         img = cactus_img[choice]
         width = self.cactus_options[choice * 2]
         height = self.cactus_options[choice * 2 + 1]
-        array.append(Object(display_width + 20, height, width, img, 4))
+        array.append(Object(display_width + 20, height, width, img, 5))
 
-        choice = random.randrange(0, 3)
+        choice = random.randrange(0, 4)
         img = cactus_img[choice]
         width = self.cactus_options[choice * 2]
         height = self.cactus_options[choice * 2 + 1]
-        array.append(Object(display_width + 300, height, width, img, 4))
+        array.append(Object(display_width + 300, height, width, img, 5))
 
-        choice = random.randrange(0, 3)
+        choice = random.randrange(0, 4)
         img = cactus_img[choice]
         width = self.cactus_options[choice * 2]
         height = self.cactus_options[choice * 2 + 1]
-        array.append(Object(display_width + 600, height, width, img, 4))
+        array.append(Object(display_width + 600, height, width, img, 5))
+
+        choice = random.randrange(0, 4)
+        img = cactus_img[choice]
+        width = self.cactus_options[choice * 2]
+        height = self.cactus_options[choice * 2 + 1]
+        array.append(Object(display_width + 600, height, width, img, 5))
 
     @staticmethod
     def find_radius(array):
@@ -479,7 +485,7 @@ class Game:
     def hearts_plus(self, heart):
 
         if heart.x <= -heart.width:
-            radius = p.display_width + random.randrange(500, 10000)
+            radius = p.display_width + random.randrange(300, 3000)
             heart.return_self(radius, heart.y, heart.width, heart.image)
 
         if p.usr_x <= heart.x <= p.usr_x + p.usr_height:
