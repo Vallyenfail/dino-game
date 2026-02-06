@@ -18,7 +18,7 @@ class Game:
 
         self.cactus_options = [20, 430, 30, 450, 25, 420]  # Параметры кактусов относительно экрана (ноль вверху экрана)
         self.img_counter = 0
-        self.health = 2
+        self.health = 5
         self.make_jump = False
         self.jump_counter = 30
         self.scores = 0
@@ -234,7 +234,7 @@ class Game:
             if self.jump_counter == 30:
                 pygame.mixer.Sound.play(jump_sound)  # Включит звук
 
-            p.usr_y -= self.jump_counter / 2.5
+            p.usr_y -= self.jump_counter / 3.0
             self.jump_counter -= 1
         else:
             if p.usr_y < 400:
@@ -308,7 +308,7 @@ class Game:
         img_of_cloud = cloud_img[choice]
 
         stone = Object(display_width, display_height - 80, 10, img_of_stone, 4)
-        cloud = Object(display_width, 80, 100, img_of_cloud, 2)
+        cloud = Object(display_width, -1000, 100, img_of_cloud, 2)
 
         return stone, cloud
 
